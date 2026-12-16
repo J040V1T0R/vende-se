@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vende-se: Hyundai Creta 2019 e Chevrolet S10 2015</title>
+<meta name="description" content="Veja o carro de todos os ângulos, o preço, a ficha completa e as fotos reais. Agende uma visita pelo WhatsApp.">
+<meta name="theme-color" content="#14100d">
+
+<!-- Open Graph (prévia do link no WhatsApp).
+     Endereço do site no GitHub Pages: https://j040v1t0r.github.io/vende-se/
+     Use uma imagem JPG de 1200 x 630 px (ex.: fotos/compartilhar.jpg). -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Vende-se: Hyundai Creta 2019 e Chevrolet S10 2015">
+<meta property="og:description" content="Veja de todos os ângulos, com preço, ficha completa e fotos reais. Agende sua visita pelo WhatsApp.">
+<meta property="og:image" content="https://j040v1t0r.github.io/vende-se/fotos/compartilhar.jpg">
+<meta property="og:url" content="https://j040v1t0r.github.io/vende-se/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* ================= CORES =================
+     Cada carro tem sua paleta. Troque aqui se quiser outro tom. */
+  :root {
+    --escuro-1: #121417; --escuro-2: #2a2f36;
+    --acento: #8fa3b8; --acento-claro: #d6e0ea; --acento-texto: #3d5266;
+    --brilho: rgba(143,163,184,.45);
+    --papel: #f4f5f7; --cartao: #ffffff;
+    --texto: #16181b; --texto-2: #5b6068; --linha: rgba(22,24,27,.08);
+    --whats: #1fa855; --whats-escuro: #168a45;
+    --raio: 22px;
+    --sombra: 0 1px 2px rgba(16,18,22,.04), 0 10px 30px -12px rgba(16,18,22,.18);
+    --cta-altura: 0px;
+  }
+  body.carro-creta {
+    --escuro-1: #1a0d06; --escuro-2: #5b2811;
+    --acento: #f08a4b; --acento-claro: #ffd2b0; --acento-texto: #a24a1c;
+    --brilho: rgba(240,138,75,.55);
+    --papel: #faf5f1;
+  }
+  body.carro-s10 {
+    --escuro-1: #0e1114; --escuro-2: #353d47;
+    --acento: #7fb7e0; --acento-claro: #d4e8f7; --acento-texto: #2f5f82;
+    --brilho: rgba(127,183,224,.45);
+    --papel: #f2f4f6;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px; line-height: 1.5;
+    color: var(--texto); background: var(--papel);
+    overflow-x: hidden;
+    padding-bottom: var(--cta-altura);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--acento-texto); }
+  h1, h2, h3, p { margin: 0; }
+  button { font: inherit; }
+  .oculto { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+  /* ================= HERÓI (fundo escuro + 3D) ================= */
+  .heroi {
+    position: relative; isolation: isolate; overflow: hidden;
+    color: #fff;
+    background:
+      radial-gradient(120% 70% at 50% 0%, var(--escuro-2) 0%, var(--escuro-1) 70%);
+    padding: 0 0 62px;
+  }
+  .heroi::before, .heroi::after {          /* manchas de luz que se movem devagar */
+    content: ""; position: absolute; z-index: -1; border-radius: 50%;
+    filter: blur(60px); opacity: .55; pointer-events: none;
+  }
+  .heroi::before { width: 340px; height: 340px; background: var(--brilho); top: -120px; left: -120px; animation: flutua 14s ease-in-out infinite alternate; }
+  .heroi::after  { width: 300px; height: 300px; background: var(--brilho); bottom: -60px; right: -120px; animation: flutua 18s ease-in-out infinite alternate-reverse; }
+  @keyframes flutua { to { transform: translate(60px, 40px) scale(1.15); } }
+
+  .barra-topo {
+    max-width: 1180px; margin: 0 auto; padding: 14px 18px 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .voltar {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px;
+    border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: background .2s;
+  }
+  .voltar:hover { background: rgba(255,255,255,.16); }
+  .selo {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+    font-weight: 800; font-size: 14px; letter-spacing: .14em; color: var(--escuro-1);
+    background: linear-gradient(135deg, var(--acento-claro), var(--acento));
+    box-shadow: 0 6px 24px -6px var(--brilho);
+  }
+  .selo i { width: 8px; height: 8px; border-radius: 50%; background: var(--escuro-1); animation: pisca 1.6s ease-in-out infinite; }
+  @keyframes pisca { 50% { opacity: .25; } }
+
+  .heroi-grade { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+  .titulo { padding-top: 10px; }
+  .titulo .marca { font-weight: 600; color: var(--acento-claro); letter-spacing: .04em; }
+  .titulo h1 { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.02; }
+  .titulo h1 span {
+    background: linear-gradient(135deg, var(--acento-claro), var(--acento));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .chips { display: flex; gap: 8px; margin: 12px -18px 0; padding: 0 18px; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+    font-size: 16px; font-weight: 600; color: #fff; white-space: nowrap; flex: none;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+  }
+  .chip svg { color: var(--acento); }
+
+  /* palco do 3D */
+  .palco {
+    position: relative; margin: 6px -18px 0;
+    height: clamp(240px, 36svh, 520px);
+  }
+  .palco::before {                         /* holofote atrás do carro */
+    content: ""; position: absolute; inset: 8% 6% 18%;
+    background: radial-gradient(closest-side, var(--brilho), transparent);
+    filter: blur(10px); opacity: .8; pointer-events: none;
+  }
+  .palco::after {                          /* chão iluminado */
+    content: ""; position: absolute; left: 10%; right: 10%; bottom: 8%; height: 18%;
+    background: radial-gradient(closest-side, rgba(255,255,255,.22), transparent);
+    pointer-events: none;
+  }
+  .palco img.capa {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    border-radius: 0; transition: opacity .6s ease, transform .6s ease; z-index: 1;
+  }
+  .palco model-viewer {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2;
+    --poster-color: transparent; background: transparent;
+    opacity: 0; transform: scale(.96); transition: opacity .8s ease, transform .8s ease;
+  }
+  .palco.pronto model-viewer { opacity: 1; transform: none; }
+  .palco.pronto img.capa { opacity: 0; transform: scale(1.04); pointer-events: none; }
+
+  .dica {
+    position: absolute; z-index: 3; left: 50%; top: 10px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 8px; white-space: nowrap; pointer-events: none;
+    padding: 8px 14px; border-radius: 999px; font-weight: 600;
+    background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .dica svg { animation: mao 1.8s ease-in-out infinite; }
+  @keyframes mao { 0%,100% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+  .dica.sumiu { opacity: 0; transform: translate(-50%, -8px); }
+
+  .ferramentas {
+    position: absolute; z-index: 3; left: 0; right: 0; bottom: 6px;
+    display: flex; justify-content: center; gap: 6px; padding: 0 10px; flex-wrap: wrap;
+    opacity: 0; transform: translateY(8px); transition: opacity .5s ease .2s, transform .5s ease .2s;
+  }
+  .palco.pronto .ferramentas { opacity: 1; transform: none; }
+  .vistas {
+    display: flex; gap: 2px; padding: 3px; border-radius: 999px;
+    background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .vistas button, .btn-redondo {
+    min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 999px; cursor: pointer;
+    color: #fff; background: transparent; font-weight: 600; font-size: 15px;
+    transition: background .2s, color .2s;
+  }
+  .vistas button[aria-pressed="true"] { background: #fff; color: var(--escuro-1); }
+  .btn-redondo {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .btn-redondo:hover, .vistas button:hover:not([aria-pressed="true"]) { background: rgba(255,255,255,.14); }
+  .legenda3d { margin-top: 6px; text-align: center; color: rgba(255,255,255,.62); font-size: 14px; }
+
+  /* giro com fotos */
+  .giro { position: absolute; inset: 0 0 58px; z-index: 2; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .giro:active { cursor: grabbing; }
+  .giro::after {                           /* sombra no chão */
+    content: ""; position: absolute; left: 12%; right: 12%; bottom: 4%; height: 10%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.55), transparent); z-index: -1;
+  }
+  .giro img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    opacity: 0; transform: scale(.97); transition: opacity .45s ease, transform .6s ease; pointer-events: none;
+  }
+  .giro img.ativo { opacity: 1; transform: none; }
+  .giro:focus-visible { outline: 3px solid var(--acento); outline-offset: -3px; }
+
+  /* modo exemplo */
+  .selo-exemplo { background: repeating-linear-gradient(135deg, #ffd34d 0 10px, #ffc61a 10px 20px); color: #3b2a00; }
+  .faixa-exemplo {
+    position: relative; z-index: 30; text-align: center; padding: 8px 14px; font-weight: 700; font-size: 14px;
+    color: #3b2a00; background: repeating-linear-gradient(135deg, #ffd34d 0 14px, #ffc61a 14px 28px);
+  }
+
+  .palco:fullscreen { background: radial-gradient(120% 80% at 50% 20%, var(--escuro-2), var(--escuro-1)); margin: 0; height: 100%; }
+
+  /* cartão de preço que "sobe" sobre o herói */
+  .preco-cartao {
+    position: relative; z-index: 4; max-width: 1180px; margin: -56px auto 0; padding: 0 14px;
+  }
+  .preco-dentro {
+    background: var(--cartao); border-radius: var(--raio); box-shadow: 0 20px 50px -20px rgba(0,0,0,.35);
+    padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  }
+  .preco-rot { font-size: 14px; font-weight: 600; color: var(--texto-2); text-transform: uppercase; letter-spacing: .08em; }
+  .preco { font-size: 42px; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .preco-km { color: var(--texto-2); font-weight: 600; margin-top: 2px; }
+  .preco-km strong { color: var(--texto); }
+  .selo-fipe {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px;
+    font-weight: 700; color: #0f6b39; background: #e3f6ea; text-decoration: none;
+  }
+  .selo-fipe svg { flex: none; }
+
+  /* atalhos das seções */
+  .atalhos {
+    position: sticky; top: 0; z-index: 8; margin-top: 14px;
+    background: color-mix(in srgb, var(--papel) 85%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .atalhos ul {
+    max-width: 1180px; margin: 0 auto; padding: 8px 14px; list-style: none;
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  }
+  .atalhos ul::-webkit-scrollbar { display: none; }
+  .atalhos a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+    white-space: nowrap; text-decoration: none; font-weight: 600; color: var(--texto-2);
+    background: var(--cartao); border: 1px solid var(--linha); transition: all .25s ease;
+  }
+  .atalhos a.ativo { color: #fff; background: var(--texto); border-color: var(--texto); }
+
+  /* ================= SEÇÕES ================= */
+  .conteudo { max-width: 1180px; margin: 0 auto; padding: 6px 14px 20px; }
+  .bloco { padding: 26px 0 8px; scroll-margin-top: 70px; }
+  .bloco-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 0 4px; }
+  .bloco-cab .ic {
+    width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none;
+    color: #fff; background: linear-gradient(135deg, var(--acento), var(--acento-texto));
+    box-shadow: 0 8px 18px -8px var(--brilho);
+  }
+  .bloco-cab h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+  .bloco-cab small { display: block; color: var(--texto-2); font-size: 15px; font-weight: 500; }
+  .cartao { background: var(--cartao); border-radius: var(--raio); box-shadow: var(--sombra); padding: 20px; }
+
+  /* entrada suave ao rolar */
+  .revela { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .revela.visivel { opacity: 1; transform: none; }
+
+  /* Galeria */
+  .galeria-caixa { position: relative; }
+  .galeria {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -14px; padding: 4px 14px 10px; list-style: none; scrollbar-width: none;
+  }
+  .galeria::-webkit-scrollbar { display: none; }
+  .galeria li { flex: 0 0 84%; max-width: 520px; scroll-snap-align: center; }
+  .galeria button {
+    position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
+    border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; background: #e6e2de; box-shadow: var(--sombra);
+  }
+  .galeria img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .galeria button:hover img { transform: scale(1.05); }
+  .galeria .lupa {
+    position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center; color: #fff; background: rgba(0,0,0,.45);
+  }
+  .vaga {                                  /* espaço reservado para foto futura */
+    display: grid; place-items: center; align-content: center; gap: 8px; aspect-ratio: 4 / 3; border-radius: 18px;
+    color: var(--acento-texto); font-weight: 600; text-align: center; padding: 16px;
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--acento) 14%, #fff), color-mix(in srgb, var(--acento) 4%, #fff));
+    border: 2px dashed color-mix(in srgb, var(--acento) 45%, transparent);
+  }
+  .galeria-rodape { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 0; }
+  .pontos { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pontos span { width: 8px; height: 8px; border-radius: 999px; background: rgba(0,0,0,.15); transition: all .3s ease; }
+  .pontos span.ativo { width: 22px; background: var(--acento-texto); }
+  .setas { display: flex; gap: 8px; }
+  .seta {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linha); cursor: pointer;
+    background: var(--cartao); color: var(--texto); display: grid; place-items: center; box-shadow: var(--sombra);
+    transition: transform .2s;
+  }
+  .seta:active { transform: scale(.92); }
+
+  /* FIPE */
+  .barras { display: grid; gap: 14px; }
+  .barra-rot { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 6px; }
+  .barra-rot span:last-child { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .trilho { height: 14px; border-radius: 999px; background: rgba(0,0,0,.06); overflow: hidden; }
+  .enche { height: 100%; width: 0; border-radius: inherit; transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
+  .enche.venda { background: linear-gradient(90deg, var(--acento), var(--acento-texto)); }
+  .enche.fipe { background: #b9bec6; }
+  .economia {
+    margin-top: 16px; padding: 14px 16px; border-radius: 16px; display: flex; align-items: center; gap: 12px;
+    background: #e3f6ea; color: #0f6b39; font-size: 19px; font-weight: 800;
+  }
+  .fipe-ref { margin-top: 10px; color: var(--texto-2); }
+
+  /* Destaques */
+  .destaques { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .destaques li {
+    position: relative; overflow: hidden; display: grid; gap: 10px; align-content: start;
+    padding: 16px; border-radius: 18px; background: var(--cartao); box-shadow: var(--sombra); font-weight: 700;
+    transition: transform .25s ease;
+  }
+  .destaques li:hover { transform: translateY(-3px); }
+  .destaques li::after {
+    content: ""; position: absolute; width: 90px; height: 90px; right: -30px; top: -30px; border-radius: 50%;
+    background: radial-gradient(closest-side, var(--brilho), transparent); opacity: .6;
+  }
+  .destaques .ic {
+    width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+    color: var(--acento-texto); background: color-mix(in srgb, var(--acento) 16%, #fff);
+  }
+
+  /* Ficha */
+  .ficha { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ficha div { padding: 14px; border-radius: 16px; background: var(--cartao); box-shadow: var(--sombra); }
+  .ficha dt { color: var(--texto-2); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .ficha dd { margin: 4px 0 0; font-weight: 800; font-size: 18px; }
+
+  /* Equipamentos */
+  .equip { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .equip li {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px;
+    background: var(--cartao); box-shadow: var(--sombra); font-weight: 600;
+  }
+  .equip svg { color: var(--acento-texto); flex: none; }
+  .equip.recolhido li:nth-child(n+9) { display: none; }
+  .ver-mais {
+    margin-top: 12px; min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--linha); background: transparent; color: var(--texto); font-weight: 700;
+  }
+
+  /* Estado */
+  .linha-tempo { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .linha-tempo li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
+  .linha-tempo .ic {
+    width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+    color: var(--acento-texto); background: color-mix(in srgb, var(--acento) 16%, #fff);
+  }
+  .linha-tempo h3 { font-size: 16px; font-weight: 800; }
+  .linha-tempo p, .linha-tempo ul { margin: 2px 0 0; color: var(--texto-2); }
+  .linha-tempo ul { padding-left: 18px; }
+
+  /* Negociação */
+  .negoc { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .negoc li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--cartao); box-shadow: var(--sombra); font-weight: 600; }
+  .negoc .ic { color: var(--acento-texto); flex: none; }
+
+  /* Outro carro */
+  .outro {
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin: 30px 0 10px; padding: 20px; border-radius: var(--raio); text-decoration: none; color: #fff;
+    min-height: 96px; transition: transform .25s ease;
+  }
+  .outro:hover { transform: translateY(-3px); }
+  .outro.o-creta { background: linear-gradient(135deg, #1a0d06, #8a3d17 70%, #f08a4b); }
+  .outro.o-s10   { background: linear-gradient(135deg, #0e1114, #353d47 70%, #7fb7e0); }
+  .outro small { display: block; opacity: .75; font-weight: 600; }
+  .outro strong { font-size: 22px; font-weight: 800; }
+  .outro .seta-ir { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.16); flex: none; transition: transform .25s; }
+  .outro:hover .seta-ir { transform: translateX(4px); }
+
+  .rodape { text-align: center; color: var(--texto-2); padding: 18px 0 8px; font-size: 15px; }
+
+  /* ================= BOTÃO FIXO DO WHATSAPP ================= */
+  .cta {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--papel) 88%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--linha);
+    transform: translateY(110%); transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .cta.mostrar { transform: none; }
+  .cta a {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    max-width: 560px; margin: 0 auto; min-height: 56px; border-radius: 18px;
+    color: #fff; font-size: 17px; font-weight: 800; text-decoration: none;
+    background: linear-gradient(135deg, var(--whats), var(--whats-escuro));
+    box-shadow: 0 12px 28px -10px rgba(31,168,85,.7);
+    transition: transform .15s ease;
+  }
+  .cta a:active { transform: scale(.98); }
+  .cta a::after {                           /* brilho que passa pelo botão */
+    content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+    animation: brilho 3.6s ease-in-out infinite 1.5s;
+  }
+  @keyframes brilho { 0% { left: -60%; } 40%, 100% { left: 130%; } }
+
+  /* ================= AMPLIAÇÃO DE FOTO ================= */
+  dialog.zoom { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #fff; }
+  dialog.zoom::backdrop { background: #000; }
+  dialog.zoom[open] { animation: aparece .3s ease; }
+  @keyframes aparece { from { opacity: 0; } }
+  .zoom-trilho { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 0; padding: 0; scrollbar-width: none; }
+  .zoom-trilho::-webkit-scrollbar { display: none; }
+  .zoom-trilho li { flex: 0 0 100%; height: 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; }
+  .zoom-trilho img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .zoom-topo { position: absolute; top: calc(10px + env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  .zoom-topo > * { pointer-events: auto; }
+  .zoom-cont { padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.14); font-weight: 700; }
+  .zoom-btn { width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.92); color: #000; display: grid; place-items: center; }
+  .zoom-ant, .zoom-prox { position: absolute; top: 50%; transform: translateY(-50%); }
+  .zoom-ant { left: 12px; } .zoom-prox { right: 12px; }
+
+  /* ================= TELA DE ESCOLHA ================= */
+  body.escolher { background: #0f1114; color: #fff; }
+  .escolha { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; padding: 30px 18px 40px; }
+  .escolha::before, .escolha::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); opacity: .5; }
+  .escolha::before { width: 380px; height: 380px; background: rgba(240,138,75,.6); top: -140px; left: -140px; animation: flutua 16s ease-in-out infinite alternate; }
+  .escolha::after { width: 380px; height: 380px; background: rgba(127,183,224,.5); bottom: -140px; right: -140px; animation: flutua 18s ease-in-out infinite alternate-reverse; }
+  .escolha-in { max-width: 1040px; margin: 0 auto; }
+  .escolha h1 { font-size: 44px; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; margin-top: 14px; }
+  .escolha h1 span { background: linear-gradient(90deg, #ffb27a, #f08a4b 40%, #7fb7e0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .escolha .sub { color: rgba(255,255,255,.7); margin: 10px 0 24px; font-size: 17px; }
+  .cards { display: grid; gap: 18px; }
+  .card {
+    position: relative; overflow: hidden; display: block; text-decoration: none; color: #fff;
+    border-radius: 26px; min-height: 280px; border: 1px solid rgba(255,255,255,.1);
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+  .card.c-creta { background: radial-gradient(120% 90% at 80% 0%, #8a3d17 0%, #1a0d06 65%); }
+  .card.c-s10   { background: radial-gradient(120% 90% at 80% 0%, #4a5664 0%, #0e1114 65%); }
+  .card-foto { aspect-ratio: 16 / 10; position: relative; }
+  .card-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .card:hover .card-foto img { transform: scale(1.05); }
+  .card-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.55)); }
+  .card-corpo { padding: 18px 20px 20px; }
+  .card-corpo .marca { opacity: .75; font-weight: 600; }
+  .card-corpo h2 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+  .card-preco { font-size: 28px; font-weight: 800; margin-top: 6px; }
+  .card-info { opacity: .75; font-weight: 600; }
+  .card-ver {
+    margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px;
+    border-radius: 999px; font-weight: 800; color: #111;
+  }
+  .c-creta .card-ver { background: linear-gradient(135deg, #ffd2b0, #f08a4b); }
+  .c-s10 .card-ver { background: linear-gradient(135deg, #d4e8f7, #7fb7e0); }
+
+  /* ================= DESKTOP ================= */
+  @media (min-width: 900px) {
+    .titulo h1 { font-size: 64px; }
+    .heroi { padding-bottom: 90px; }
+    .palco { margin: 0; height: min(64vh, 600px); }
+    .preco-dentro { padding: 24px 32px; }
+    .preco { font-size: 56px; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .destaques { grid-template-columns: repeat(3, 1fr); }
+    .ficha { grid-template-columns: repeat(4, 1fr); }
+    .galeria li { flex-basis: 46%; }
+    .duas-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+    .escolha h1 { font-size: 72px; }
+  }
+
+  /* ================= MENOS MOVIMENTO ================= */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .revela { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<main id="app"></main>
+<div id="cta" class="cta oculto"></div>
+
+<dialog id="zoom" class="zoom" aria-label="Fotos ampliadas">
+  <ul id="zoom-trilho" class="zoom-trilho"></ul>
+  <div class="zoom-topo">
+    <span class="zoom-cont" id="zoom-cont" aria-live="polite"></span>
+    <button type="button" class="zoom-btn" id="zoom-fechar" aria-label="Fechar fotos">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <button type="button" class="zoom-btn zoom-ant" id="zoom-ant" aria-label="Foto anterior">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button type="button" class="zoom-btn zoom-prox" id="zoom-prox" aria-label="Próxima foto">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</dialog>
+
+<script>
+/* =====================================================================
+   DADOS PARA EDITAR
+   ---------------------------------------------------------------------
+   Edite só esta parte. Regras:
+   - Qualquer texto que ainda estiver entre [colchetes] ou vazio ('')
+     fica escondido na página automaticamente.
+   - Preço, FIPE e quilometragem: escreva só o número, sem "R$" nem
+     pontos. Ex.: preco: 89900   km: 78500
+   - Listas (destaques, equipamentos, documentação, fotos): um item por
+     linha, entre aspas, separados por vírgula.
+   ===================================================================== */
+
+const CONFIG = {
+  whatsapp: '5531996293311',  // só números. Ex.: '5531999998888'
+  vendedor: 'Eliana',               // Ex.: 'Eliana'
+  cidade:   'Barão de Cocais',          // Ex.: 'Belo Horizonte/MG' (nunca o endereço)
+  // Enquanto não houver fotos na lista "fotos", mostra espaços reservados
+  // na galeria. Troque para false para esconder a galeria sem fotos.
+  mostrarEspacoFotos: true,
+  espacosDeFoto: 4,
+  // true = preenche os campos vazios com os DADOS DE EXEMPLO (bloco EXEMPLO
+  // mais abaixo) e mostra uma faixa "exemplo" na página. Serve só para ver
+  // como fica. ANTES DE IMPRIMIR OS QR CODES, troque para false.
+  mostrarExemplo: false,
+};
+
+const CARROS = {
+
+  /* --------------------------- CARRO 1 --------------------------- */
+  creta: {
+    marca: 'Hyundai',
+    modelo: 'Creta',
+    anoTitulo: '2019',                    // aparece no título e na mensagem do WhatsApp
+    ano: '2019/2020',                    // fabricação/modelo
+    versao: 'Prestige',
+    motor: '2.0',
+    cambio: 'Automático',
+    combustivel: 'Flex',
+    cor: 'Champanhe',                     // como está no documento
+    corOficial: '',
+    km: 92000,
+    preco: 'Tabela FIPE',                 // número (ex.: 89900) ou texto. Texto aparece como está.
+    fipe: {
+      valor: '[R$]',                      // Ex.: 95300
+      referencia: '[MÊS/ANO]',            // Ex.: 'dezembro/2026'
+    },
+    // 4 a 6 itens curtos. O ícone é escolhido pelo texto.
+    destaques: [
+      'Segundo dono',
+      'Revisado',
+      'Bancos de couro',
+      'Completo',
+    ],
+    equipamentos: [
+      'Ar-condicionado',
+      'Direção',
+      'Multimídia',
+      'Câmera de ré',
+      'Sensores',
+      'Airbags',
+    ],
+    revisao: '09/2026',                  // km e o que foi feito: não informado
+    pneus: 'Ótimo estado',
+    documentacao: [
+      'IPVA pago',
+      'Sem multas',
+      'Quitado',
+    ],
+    detalhes: '[RISCOS, AMASSADOS, REPAROS OU "NENHUM"]',
+    negociacao: {
+      troca: '[ACEITA TROCA?]',           // Ex.: 'Aceita troca por carro de menor valor'
+      financiamento: '[FINANCIAMENTO?]',  // Ex.: 'Aceita financiamento'
+      negociavel: 'Venda somente à vista',
+    },
+    modelo3d: {
+      arquivo: './modelos/creta.glb',
+      material: '[NOME DO MATERIAL DA LATARIA]', // veja os nomes no console do navegador
+      corHex: '[#______]',                       // Ex.: '#B5652E'
+      orbitaInicial: '35deg 75deg 105%',         // 3/4 de frente. Se aparecer a traseira, troque 35deg por -145deg
+    },
+    capa: './fotos/creta-capa.webp',
+    pastaFotos: './fotos/creta/',
+    fotos: [
+      '01.webp', '02.webp', '03.webp', '04.webp', '05.webp', '06.webp', '07.webp', '08.webp',
+      '09.webp', '10.webp', '11.webp', '12.webp', '13.webp', '14.webp', '15.webp', '16.webp',
+    ],
+    // Giro 360° com fotos reais (usado enquanto não existir o arquivo .glb).
+    // Quadros em ordem, dando a volta no carro. Vistas = botões de atalho.
+    giro360: {
+      pasta: './fotos/creta/giro/',
+      quadros: ['01.webp', '02.webp', '03.webp', '04.webp', '05.webp', '06.webp'],
+      vistas: { '3/4': 0, 'Lado': 1, 'Trás': 3, 'Frente': 5 },
+    },
+  },
+
+  /* --------------------------- CARRO 2 --------------------------- */
+  s10: {
+    marca: 'Chevrolet',
+    modelo: 'S10',
+    anoTitulo: '2015',
+    ano: '[2015/20XX]',
+    versao: 'LTZ',
+    motor: '2.8 Diesel',
+    cabine: 'Dupla',
+    tracao: '4x4',
+    cambio: 'Automático',
+    combustivel: 'Diesel',
+    cor: 'Branca',
+    corOficial: '',
+    km: 252000,                          // informado pela dona (o painel na foto 09 parece mostrar 242.860)
+    preco: 105000,
+    fipe: {
+      valor: '[R$]',
+      referencia: '[MÊS/ANO]',
+    },
+    destaques: [
+      'Bancos de couro',
+      'Completa',
+      'Capota',
+      'Pneus novos',
+      'IPVA pago',
+    ],
+    equipamentos: [
+      // não informado
+    ],
+    revisao: '[DATA, KM E O QUE FOI FEITO]',
+    pneus: 'Novos',
+    documentacao: [
+      'IPVA pago',
+    ],
+    detalhes: '[RISCOS, AMASSADOS, REPAROS OU "NENHUM"]',
+    negociacao: {
+      troca: '[ACEITA TROCA?]',
+      financiamento: '[FINANCIAMENTO?]',
+      negociavel: 'Venda somente à vista',
+    },
+    modelo3d: {
+      arquivo: './modelos/s10.glb',
+      material: '[NOME DO MATERIAL DA LATARIA]',
+      corHex: '[#______]',                // branca: pode deixar vazio para manter a cor do modelo
+      orbitaInicial: '35deg 75deg 105%',
+    },
+    capa: './fotos/s10-capa.webp',
+    pastaFotos: './fotos/s10/',
+    // Ordem: por fora, painel, bancos, caçamba, roda, motor
+    fotos: [
+      '01.webp', '02.webp', '03.webp', '04.webp', '05.webp', '06.webp', '07.webp', '08.webp',
+      '09.webp', '10.webp', '11.webp', '12.webp', '13.webp', '14.webp', '15.webp', '16.webp',
+      '17.webp', '18.webp', '19.webp', '20.webp', '21.webp', '22.webp',
+    ],
+    giro360: {
+      pasta: './fotos/s10/giro/',
+      quadros: ['01.webp', '02.webp', '03.webp', '04.webp', '05.webp'],
+      vistas: { '3/4': 0, 'Lado': 1, 'Trás': 2, 'Frente': 4 },
+    },
+  },
+};
+
+/* =====================================================================
+   DADOS DE EXEMPLO (FICTÍCIOS)
+   Só aparecem com CONFIG.mostrarExemplo = true, e só nos campos que
+   ainda estão vazios ou entre colchetes. Os dados reais sempre vencem.
+   ===================================================================== */
+const EXEMPLO = {
+  config: { whatsapp: '5500000000000', vendedor: 'Nome do vendedor', cidade: 'Sua cidade/UF' },
+  creta: {
+    ano: '2019/2019', versao: 'Prestige', motor: '2.0 16V', cambio: 'Automático', combustivel: 'Flex',
+    cor: 'Champanhe', km: 68000, preco: 92900,
+    fipe: { valor: 97500, referencia: 'dezembro/2026' },
+    destaques: ['Único dono', 'Revisado', 'Bancos de couro', 'Completo', 'Câmera de ré', 'IPVA 2026 pago'],
+    equipamentos: ['Ar-condicionado digital', 'Direção elétrica', 'Central multimídia', 'Câmera de ré',
+      'Sensor de estacionamento', '6 airbags', 'Bancos de couro', 'Piloto automático', 'Rodas de liga leve 17"',
+      'Faróis com luz diurna de LED', 'Chave presencial', 'Controle de estabilidade'],
+    revisao: 'Novembro/2026, aos 67.000 km: troca de óleo, filtros e pastilhas de freio.',
+    pneus: 'Bom estado, cerca de 70% de vida útil.',
+    documentacao: ['IPVA 2026 pago', 'Sem multas', 'Quitado', 'Sem passagem por leilão'],
+    detalhes: 'Pequeno risco no para-choque traseiro, visível nas fotos.',
+    negociacao: { troca: 'Aceita troca por carro de menor valor', financiamento: 'Aceita financiamento', negociavel: 'Valor negociável à vista' },
+  },
+  s10: {
+    ano: '2015/2015', versao: 'LTZ', motor: '2.8 Diesel', cabine: 'Dupla', tracao: '4x4', cambio: 'Automático',
+    combustivel: 'Diesel', km: 142000, preco: 109900, fipe: { valor: 104800, referencia: 'dezembro/2026' },
+  },
+};
+
+/* =====================================================================
+   DAQUI PARA BAIXO NÃO É PRECISO EDITAR
+   ===================================================================== */
+
+const MODEL_VIEWER_URL = 'https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js';
+const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- utilidades ---------- */
+function preenchido(v) {
+  if (v === null || v === undefined) return false;
+  if (typeof v === 'number') return Number.isFinite(v) && v > 0;
+  if (typeof v === 'string') { const t = v.trim(); return t !== '' && !/\[[^\]]*\]/.test(t); }
+  if (Array.isArray(v)) return v.some(preenchido);
+  return true;
+}
+function lista(arr) { return Array.isArray(arr) ? arr.filter(preenchido).map(s => String(s).trim()) : []; }
+function numero(v) {
+  if (typeof v === 'number') return Number.isFinite(v) && v > 0 ? v : null;
+  if (!preenchido(v)) return null;
+  const n = Number(String(v).replace(/[^\d,]/g, '').replace(',', '.'));
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+const fmtReal = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0, minimumFractionDigits: 0 });
+const reais = n => fmtReal.format(Math.round(n));
+const kms = n => Math.round(n).toLocaleString('pt-BR') + ' km';
+const nomeCarro = c => `${c.marca} ${c.modelo} ${c.anoTitulo}`;
+const $ = id => document.getElementById(id);
+
+/* ---------- ícones SVG ---------- */
+const ICONE = {
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  dono: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  revisao: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+  banco: '<path d="M7 3h5a2 2 0 0 1 2 2v8H8a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M6 13h11a2 2 0 0 1 2 2v2H6z"/><path d="M8 17v4M17 17v4"/>',
+  estrela: '<path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.8l-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/>',
+  documento: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  velocimetro: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>',
+  escudo: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  pneu: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+  chave: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M14 9l2 2"/>',
+  troca: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+  dinheiro: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  local: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  pessoa: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  mao: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5V4a1.5 1.5 0 0 1 3 0v7.5M14 11.5V5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6 7-2.5 0-4-1.5-5.5-4L4 13a1.5 1.5 0 0 1 2.5-1.6L8 13"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  lupa: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5"/>',
+  tela: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  ar: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  seta: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  voltar: '<path d="M15 5l-7 7 7 7"/>',
+  esq: '<path d="M15 5l-7 7 7 7"/>',
+  dir: '<path d="M9 5l7 7-7 7"/>',
+  grafico: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  ficha: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  lista: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+  historico: '<path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7"/><path d="M4 4v4.7h4.7M12 8v4l3 2"/>',
+  aperto: '<path d="M3 12l4-4 4 2 4-3 6 5"/><path d="M7 14l3 3 3-1 4 2"/>',
+  combustivel: '<path d="M5 20V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15M4 20h12M7 8h6"/><path d="M15 9l3 2v6a1.5 1.5 0 0 0 3 0v-7l-3-3"/>',
+  cambio: '<circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v8M12 8v8M18 8v4H6"/>',
+  whats: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.5c.2-.6.6-.7 1-.7h.4c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.5.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.4c0 .4-.1.8-.7 1-1.2.6-3.2.1-5-1.7s-2.3-3.8-1.7-5z"/>',
+};
+function svg(nome, tam = 22, traco = 1.9) {
+  return `<svg width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${traco}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONE[nome] || ICONE.check}</svg>`;
+}
+function iconeDestaque(texto) {
+  const t = texto.toLowerCase();
+  if (/dono/.test(t)) return 'dono';
+  if (/revis|manuten/.test(t)) return 'revisao';
+  if (/couro|banco/.test(t)) return 'banco';
+  if (/complet|top|multim/.test(t)) return 'estrela';
+  if (/ipva|document|multa|quitad|leil/.test(t)) return 'documento';
+  if (/\bkm\b|quilom|rodad/.test(t)) return 'velocimetro';
+  if (/garant|airbag|segur/.test(t)) return 'escudo';
+  if (/pneu/.test(t)) return 'pneu';
+  if (/chave|reserva/.test(t)) return 'chave';
+  return 'check';
+}
+
+/* ---------- campos que ainda faltam (só aparece no console) ---------- */
+function listarFaltando(obj, caminho, saida) {
+  if (Array.isArray(obj)) {
+    obj.forEach((v, i) => { if (typeof v === 'string' && !preenchido(v)) saida.push(`${caminho}[${i}] ${v}`); });
+    return saida;
+  }
+  if (obj && typeof obj === 'object') {
+    for (const k of Object.keys(obj)) listarFaltando(obj[k], caminho ? `${caminho}.${k}` : k, saida);
+    return saida;
+  }
+  if (typeof obj === 'string' && !preenchido(obj) && obj !== '') saida.push(`${caminho}: ${obj}`);
+  return saida;
+}
+
+/* ---------- animações ---------- */
+function ativarRevelacao() {
+  const itens = document.querySelectorAll('.revela');
+  if (reduzMovimento || !('IntersectionObserver' in window)) { itens.forEach(e => e.classList.add('visivel')); return; }
+  const io = new IntersectionObserver(entradas => entradas.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('visivel');
+    e.target.dispatchEvent(new Event('revelado'));
+    io.unobserve(e.target);
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  itens.forEach(e => io.observe(e));
+}
+function contarAte(el, valor, formato) {
+  if (!el) return;
+  if (reduzMovimento) { el.textContent = formato(valor); return; }
+  const inicio = valor * 0.82, dur = 1100, t0 = performance.now();
+  const passo = t => {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = formato(inicio + (valor - inicio) * e);
+    if (p < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+
+/* ---------- tela de escolha ---------- */
+function telaEscolha() {
+  document.body.className = 'escolher';
+  document.title = 'Vende-se: ' + Object.values(CARROS).map(nomeCarro).join(' e ');
+  const cards = Object.entries(CARROS).map(([id, c], i) => {
+    const preco = numero(c.preco), km = numero(c.km);
+    const precoTexto = !preco && preenchido(c.preco) ? String(c.preco).trim() : '';
+    const info = [km && kms(km), preenchido(c.cambio) && c.cambio, preenchido(c.combustivel) && c.combustivel].filter(Boolean).join(' · ');
+    return `
+      <a class="card c-${esc(id)} revela" style="transition-delay:${i * 120}ms" href="?carro=${encodeURIComponent(id)}">
+        <div class="card-foto"><img src="${esc(c.capa)}" alt="${esc(nomeCarro(c))}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>
+        <div class="card-corpo">
+          <div class="marca">${esc(c.marca)}</div>
+          <h2>${esc(c.modelo)} ${esc(c.anoTitulo)}</h2>
+          ${preco ? `<div class="card-preco">${reais(preco)}</div>` : precoTexto ? `<div class="card-preco">${esc(precoTexto)}</div>` : ''}
+          ${info ? `<div class="card-info">${esc(info)}</div>` : ''}
+          <span class="card-ver">Ver o carro ${svg('seta', 20, 2.2)}</span>
+        </div>
+      </a>`;
+  }).join('');
+  $('app').innerHTML = `
+    ${CONFIG.mostrarExemplo ? '<div class="faixa-exemplo">EXEMPLO · dados fictícios</div>' : ''}
+    <div class="escolha">
+      <div class="escolha-in">
+        <span class="selo" style="--acento-claro:#ffd2b0;--acento:#f08a4b;--escuro-1:#1a0d06"><i></i>VENDE-SE</span>
+        <h1>Dois carros,<br><span>escolha o seu.</span></h1>
+        <p class="sub">Veja de todos os ângulos, com preço, ficha completa e fotos reais.${preenchido(CONFIG.cidade) ? ' ' + esc(CONFIG.cidade) + '.' : ''}</p>
+        <div class="cards">${cards}</div>
+      </div>
+    </div>`;
+  montarCTA(null);
+  ativarRevelacao();
+}
+
+/* ---------- página do carro ---------- */
+function telaCarro(id) {
+  const c = CARROS[id];
+  const nome = nomeCarro(c);
+  document.body.className = 'carro-' + id;
+  document.title = `Vende-se: ${nome}`;
+
+  const preco = numero(c.preco);
+  const precoTexto = !preco && preenchido(c.preco) ? String(c.preco).trim() : '';   // ex.: 'Tabela FIPE'
+  const km = numero(c.km);
+  const fipe = numero(c.fipe && c.fipe.valor);
+  const fipeRef = c.fipe && preenchido(c.fipe.referencia) ? c.fipe.referencia : '';
+  const abaixo = preco && fipe && preco < fipe ? fipe - preco : 0;
+
+  const chips = [];
+  if (preenchido(c.ano)) chips.push(`<span class="chip">${esc(c.ano)}</span>`);
+  if (preenchido(c.cambio)) chips.push(`<span class="chip">${svg('cambio', 16)}${esc(c.cambio)}</span>`);
+  if (preenchido(c.combustivel)) chips.push(`<span class="chip">${svg('combustivel', 16)}${esc(c.combustivel)}</span>`);
+  if (preenchido(CONFIG.cidade)) chips.push(`<span class="chip">${svg('local', 16)}${esc(CONFIG.cidade)}</span>`);
+
+  /* ---- 1. Primeira tela ---- */
+  let html = `
+    <div class="heroi">
+      <div class="barra-topo">
+        <a class="voltar" href="./">${svg('voltar', 18, 2.2)} Todos</a>
+        ${CONFIG.mostrarExemplo ? '<span class="selo selo-exemplo" title="Preço, ficha e contato são fictícios"><i></i>EXEMPLO</span>' : '<span class="selo"><i></i>VENDE-SE</span>'}
+      </div>
+      <div class="heroi-grade">
+        <div class="titulo">
+          <div class="marca">${esc(c.marca)}</div>
+          <h1>${esc(c.modelo)} <span>${esc(c.anoTitulo)}</span></h1>
+          ${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}
+        </div>
+        <div class="palco" id="palco">
+          <img class="capa" id="capa" src="${esc(c.capa)}" alt="Foto do ${esc(nome)}" fetchpriority="high" decoding="async">
+          <div class="dica sumiu" id="dica" aria-hidden="true">${svg('mao', 20)} Arraste para girar</div>
+          <div class="ferramentas" id="ferramentas">
+            <div class="vistas" role="group" aria-label="Escolher ângulo do carro">
+              <button type="button" data-vista="0" aria-pressed="true">3/4</button>
+              <button type="button" data-vista="-35" aria-pressed="false">Frente</button>
+              <button type="button" data-vista="55" aria-pressed="false">Lado</button>
+              <button type="button" data-vista="145" aria-pressed="false">Trás</button>
+            </div>
+            <button type="button" class="btn-redondo oculto" id="btn-ar" aria-label="Ver o carro no seu espaço com a câmera">${svg('ar', 20)}</button>
+            <button type="button" class="btn-redondo" id="btn-tela" aria-label="Ver em tela cheia">${svg('tela', 20)}</button>
+          </div>
+        </div>
+        <p class="legenda3d oculto" id="legenda3d">Modelo 3D ilustrativo. Veja as fotos reais abaixo.</p>
+      </div>
+    </div>`;
+
+  if (preco || precoTexto || km) {
+    html += `
+    <div class="preco-cartao">
+      <div class="preco-dentro">
+        <div>
+          ${preco ? `<div class="preco-rot">Preço à vista</div><div class="preco" id="preco" aria-label="Preço: ${reais(preco)}">${reais(preco)}</div>`
+            : precoTexto ? `<div class="preco-rot">Preço</div><div class="preco">${esc(precoTexto)}</div>` : ''}
+          ${km ? `<div class="preco-km"><strong>${kms(km)}</strong> rodados</div>` : ''}
+        </div>
+        ${abaixo ? `<a class="selo-fipe" href="#fipe">${svg('grafico', 20)} ${reais(abaixo)} abaixo da FIPE</a>` : ''}
+      </div>
+    </div>`;
+  }
+
+  /* ---- seções ---- */
+  const sec = [];   // [id, titulo, subtitulo, icone, conteudo]
+
+  /* Fotos reais (logo depois do 3D) */
+  const fotos = lista(c.fotos);
+  if (fotos.length || CONFIG.mostrarEspacoFotos) {
+    let itens;
+    if (fotos.length) {
+      itens = fotos.map((f, i) => `
+        <li><button type="button" data-foto="${i}" aria-label="Ampliar foto ${i + 1} de ${fotos.length}">
+          <img src="${esc(c.pastaFotos + f)}" alt="Foto real ${i + 1} de ${fotos.length} do ${esc(nome)}" loading="lazy" decoding="async" width="800" height="600">
+          <span class="lupa">${svg('lupa', 20)}</span>
+        </button></li>`).join('');
+    } else {
+      const n = Math.max(1, Number(CONFIG.espacosDeFoto) || 3);
+      itens = Array.from({ length: n }, (_, i) => `<li><div class="vaga">${svg('camera', 30)}<span>Foto real ${i + 1}<br>em breve</span></div></li>`).join('');
+    }
+    const qtd = fotos.length || Math.max(1, Number(CONFIG.espacosDeFoto) || 3);
+    sec.push(['fotos', 'Fotos reais', fotos.length ? `${fotos.length} fotos · toque para ampliar` : 'Do carro de verdade', 'camera', `
+      <div class="galeria-caixa">
+        <ul class="galeria" id="galeria">${itens}</ul>
+        <div class="galeria-rodape">
+          <div class="pontos" id="pontos">${Array.from({ length: qtd }, (_, i) => `<span class="${i ? '' : 'ativo'}"></span>`).join('')}</div>
+          <div class="setas">
+            <button type="button" class="seta" id="gal-ant" aria-label="Foto anterior">${svg('esq', 20, 2.2)}</button>
+            <button type="button" class="seta" id="gal-prox" aria-label="Próxima foto">${svg('dir', 20, 2.2)}</button>
+          </div>
+        </div>
+      </div>`]);
+  }
+
+  /* FIPE */
+  if (fipe) {
+    const max = Math.max(fipe, preco || 0);
+    let h = '<div class="cartao"><div class="barras">';
+    if (preco) h += `<div><div class="barra-rot"><span>Preço de venda</span><span>${reais(preco)}</span></div><div class="trilho"><div class="enche venda" data-largura="${(preco / max * 100).toFixed(1)}"></div></div></div>`;
+    h += `<div><div class="barra-rot"><span>Tabela FIPE</span><span>${reais(fipe)}</span></div><div class="trilho"><div class="enche fipe" data-largura="${(fipe / max * 100).toFixed(1)}"></div></div></div>`;
+    h += '</div>';
+    if (abaixo) h += `<div class="economia">${svg('grafico', 24)} ${reais(abaixo)} abaixo da FIPE</div>`;
+    if (fipeRef) h += `<div class="fipe-ref">Referência: ${esc(fipeRef)}</div>`;
+    h += '</div>';
+    sec.push(['fipe', 'Comparação com a FIPE', 'Quanto o carro vale na tabela', 'grafico', h]);
+  }
+
+  /* Destaques */
+  const dest = lista(c.destaques).slice(0, 6);
+  if (dest.length) {
+    sec.push(['destaques', 'Destaques', 'O que faz diferença', 'estrela',
+      `<ul class="destaques">${dest.map((d, i) => `<li class="revela" style="transition-delay:${i * 80}ms"><span class="ic">${svg(iconeDestaque(d), 24)}</span><span>${esc(d)}</span></li>`).join('')}</ul>`]);
+  }
+
+  /* Ficha técnica */
+  const cor = preenchido(c.corOficial)
+    ? (preenchido(c.cor) ? `${c.corOficial} (${c.cor.toLowerCase()})` : c.corOficial)
+    : c.cor;
+  const ficha = [['Ano', c.ano], ['Versão', c.versao], ['Motor', c.motor], ['Câmbio', c.cambio], ['Combustível', c.combustivel], ['Cor', cor]];
+  if ('cabine' in c) ficha.push(['Cabine', c.cabine]);
+  if ('tracao' in c) ficha.push(['Tração', c.tracao]);
+  const fichaOk = ficha.filter(([, v]) => preenchido(v));
+  if (fichaOk.length) {
+    sec.push(['ficha', 'Ficha técnica', 'Os dados do carro', 'ficha',
+      `<dl class="ficha">${fichaOk.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`]);
+  }
+
+  /* Equipamentos */
+  const eq = lista(c.equipamentos);
+  if (eq.length) {
+    const muitos = eq.length > 8;
+    sec.push(['equipamentos', 'Equipamentos', `${eq.length} ${eq.length === 1 ? 'item' : 'itens'}`, 'lista',
+      `<ul class="equip${muitos ? ' recolhido' : ''}" id="equip">${eq.map(e => `<li>${svg('check', 18, 2.4)}<span>${esc(e)}</span></li>`).join('')}</ul>
+       ${muitos ? `<button type="button" class="ver-mais" id="ver-mais" aria-expanded="false">Ver todos os ${eq.length}</button>` : ''}`]);
+  }
+
+  /* Estado e histórico */
+  const est = [];
+  if (preenchido(c.revisao)) est.push(['revisao', 'Última revisão', `<p>${esc(c.revisao)}</p>`]);
+  if (preenchido(c.pneus)) est.push(['pneu', 'Pneus', `<p>${esc(c.pneus)}</p>`]);
+  const doc = lista(c.documentacao);
+  if (doc.length) est.push(['documento', 'Documentação', `<ul>${doc.map(d => `<li>${esc(d)}</li>`).join('')}</ul>`]);
+  if (preenchido(c.detalhes)) est.push(['escudo', 'Detalhes a saber', `<p>${esc(c.detalhes)}</p>`]);
+  if (est.length) {
+    sec.push(['estado', 'Estado e histórico', 'Transparência total', 'historico',
+      `<div class="cartao"><ul class="linha-tempo">${est.map(([ic, t, h]) => `<li><span class="ic">${svg(ic, 22)}</span><div><h3>${t}</h3>${h}</div></li>`).join('')}</ul></div>`]);
+  }
+
+  /* Negociação e localização */
+  const neg = [];
+  const n = c.negociacao || {};
+  if (preenchido(n.troca)) neg.push(['troca', n.troca]);
+  if (preenchido(n.financiamento)) neg.push(['dinheiro', n.financiamento]);
+  if (preenchido(n.negociavel)) neg.push(['aperto', n.negociavel]);
+  if (preenchido(CONFIG.cidade)) neg.push(['local', `${CONFIG.cidade}. A visita é combinada pelo WhatsApp.`]);
+  if (preenchido(CONFIG.vendedor)) neg.push(['pessoa', `Falar com ${CONFIG.vendedor}`]);
+  if (neg.length) {
+    sec.push(['negociacao', 'Negociação', 'Troca, pagamento e local', 'aperto',
+      `<ul class="negoc">${neg.map(([ic, t]) => `<li><span class="ic">${svg(ic, 22)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`]);
+  }
+
+  /* atalhos */
+  const curtos = { fotos: 'Fotos', fipe: 'FIPE', destaques: 'Destaques', ficha: 'Ficha', equipamentos: 'Equipamentos', estado: 'Estado', negociacao: 'Negociação' };
+  if (sec.length > 1) {
+    html += `<nav class="atalhos" aria-label="Ir para"><ul>${sec.map(([sid]) => `<li><a href="#${sid}" data-alvo="${sid}">${curtos[sid]}</a></li>`).join('')}</ul></nav>`;
+  }
+
+  html += `<div class="conteudo">${sec.map(([sid, t, sub, ic, h]) => `
+      <section class="bloco revela" id="${sid}">
+        <div class="bloco-cab"><span class="ic">${svg(ic, 22)}</span><div><h2>${t}</h2>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>
+        ${h}
+      </section>`).join('')}`;
+
+  /* Veja também */
+  const outros = Object.keys(CARROS).filter(k => k !== id);
+  outros.forEach(k => {
+    html += `<a class="outro o-${esc(k)} revela" href="?carro=${encodeURIComponent(k)}">
+      <div><small>Veja também</small><strong>${esc(nomeCarro(CARROS[k]))}</strong></div>
+      <span class="seta-ir">${svg('seta', 22, 2.2)}</span></a>`;
+  });
+  html += `<p class="rodape">${preenchido(CONFIG.vendedor) ? 'Vendedor(a): ' + esc(CONFIG.vendedor) + ' · ' : ''}Venda direta, sem intermediários.</p></div>`;
+
+  $('app').innerHTML = html;
+
+  /* foto de capa ausente: sem espaço vazio */
+  const capa = $('capa');
+  capa.addEventListener('error', () => { capa.remove(); avaliarPalco(); });
+
+  contarAte($('preco'), preco, reais);
+  montarGaleria(fotos);
+  montarFipe();
+  montarEquipamentos(eq.length);
+  montarAtalhos();
+  montarCTA(c);
+  ativarRevelacao();
+  carregar3D(c, nome);
+
+  const faltando = listarFaltando(c, id, []).concat(listarFaltando(CONFIG, 'CONFIG', []));
+  if (faltando.length) console.info('[Vende-se] Campos ainda não preenchidos (escondidos na página):\n' + faltando.join('\n'));
+}
+
+/* O palco só some se não houver nem 3D nem foto de capa */
+let estado3D = 'carregando';
+function avaliarPalco() {
+  const palco = $('palco');
+  if (!palco) return;
+  if (estado3D === 'falhou' && !$('capa')) palco.remove();
+}
+
+/* ---------- 3D ---------- */
+function carregarScript() {
+  if (window.customElements && customElements.get('model-viewer')) return Promise.resolve();
+  return new Promise((ok, erro) => {
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = MODEL_VIEWER_URL;
+    s.onload = () => customElements.whenDefined('model-viewer').then(ok);
+    s.onerror = erro;
+    document.head.appendChild(s);
+  });
+}
+
+function carregar3D(c, nome) {
+  const palco = $('palco');
+  const m = c.modelo3d || {};
+  const falhou = () => {
+    estado3D = 'falhou';
+    const mv = palco && palco.querySelector('model-viewer'); if (mv) mv.remove();
+    $('ferramentas')?.remove();
+    avaliarPalco();
+  };
+  if (!palco) return;
+  const temGiro = c.giro360 && lista(c.giro360.quadros).length > 1;
+  let jaTrocou = false;
+  const semModelo = () => {               // sem .glb: usa o giro com fotos, se houver
+    if (jaTrocou) return; jaTrocou = true;
+    const mv = palco.querySelector('model-viewer'); if (mv) mv.remove();
+    if (temGiro) montarGiro(c, nome); else falhou();
+  };
+  if (!preenchido(m.arquivo)) return semModelo();
+
+  const orbita = m.orbitaInicial || '35deg 75deg 105%';
+  const thetaBase = parseFloat(orbita) || 0;
+
+  fetch(m.arquivo, { method: 'HEAD' }).then(r => {
+    if (!r.ok) throw new Error('sem .glb');
+    return carregarScript();
+  }).then(() => {
+    const mv = document.createElement('model-viewer');
+    const at = {
+      src: m.arquivo,
+      alt: `Modelo 3D ilustrativo do ${nome}. Arraste para girar.`,
+      'camera-controls': '', 'touch-action': 'pan-y', 'interaction-prompt': 'none', 'disable-pan': '',
+      'shadow-intensity': '1.2', 'shadow-softness': '0.8', exposure: '1.1', 'environment-image': 'neutral',
+      'camera-orbit': orbita,
+      'min-camera-orbit': 'auto 30deg auto',   // não deixa olhar muito de cima
+      'max-camera-orbit': 'auto 86deg auto',   // não deixa olhar por baixo
+      'min-field-of-view': '18deg',            // limita o zoom para não entrar no carro
+      'interpolation-decay': '120',
+      ar: '', 'ar-modes': 'webxr scene-viewer quick-look', 'ar-scale': 'auto',
+      loading: 'eager',
+    };
+    if (!reduzMovimento) Object.assign(at, { 'auto-rotate': '', 'auto-rotate-delay': '0', 'rotation-per-second': '12deg' });
+    for (const [k, v] of Object.entries(at)) mv.setAttribute(k, v);
+
+    // AR: o model-viewer usa o próprio botão escondido; acionamos pelo nosso
+    const arSlot = document.createElement('button');
+    arSlot.slot = 'ar-button'; arSlot.style.display = 'none';
+    mv.appendChild(arSlot);
+
+    mv.addEventListener('load', () => {
+      estado3D = 'ok';
+      palco.classList.add('pronto');
+      $('legenda3d').classList.remove('oculto');
+      $('dica').classList.remove('sumiu');
+      if (mv.canActivateAR) {
+        const b = $('btn-ar');
+        b.classList.remove('oculto');
+        b.addEventListener('click', () => mv.activateAR());
+      }
+      aplicarCor(mv, m);
+    }, { once: true });
+
+    mv.addEventListener('error', semModelo, { once: true });
+
+    const pararRotacao = () => { $('dica')?.classList.add('sumiu'); mv.removeAttribute('auto-rotate'); };
+    mv.addEventListener('pointerdown', pararRotacao, { once: true });
+
+    // Botões de ângulo
+    palco.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => {
+      pararRotacao();
+      const partes = orbita.split(/\s+/);
+      partes[0] = (thetaBase + Number(b.dataset.vista)) + 'deg';
+      mv.cameraOrbit = partes.join(' ');
+      palco.querySelectorAll('[data-vista]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+    mv.addEventListener('camera-change', e => {
+      if (e.detail && e.detail.source === 'user-interaction') palco.querySelectorAll('[data-vista]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    });
+
+    // Tela cheia
+    const btnTela = $('btn-tela');
+    const podeTela = palco.requestFullscreen || palco.webkitRequestFullscreen;
+    if (!podeTela) btnTela.remove();
+    else btnTela.addEventListener('click', () => {
+      if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else podeTela.call(palco);
+    });
+
+    palco.appendChild(mv);
+  }).catch(semModelo);
+}
+
+/* ---------- giro 360° com fotos reais ---------- */
+function montarGiro(c, nome) {
+  const palco = $('palco');
+  const g = c.giro360;
+  const quadros = lista(g.quadros);
+  const caixa = document.createElement('div');
+  caixa.className = 'giro';
+  caixa.setAttribute('role', 'img');
+  caixa.setAttribute('aria-label', `Giro com fotos reais do ${nome}. Arraste para o lado para ver todos os ângulos.`);
+  caixa.innerHTML = quadros.map((q, i) => `<img src="${esc(g.pasta + q)}" alt="" draggable="false" decoding="async" class="${i ? '' : 'ativo'}">`).join('');
+  palco.appendChild(caixa);
+  const imgs = [...caixa.querySelectorAll('img')];
+  let atual = 0, auto = null;
+
+  const mostrar = i => {
+    atual = (i + imgs.length) % imgs.length;
+    imgs.forEach((im, k) => im.classList.toggle('ativo', k === atual));
+    palco.querySelectorAll('[data-quadro]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.quadro) === atual)));
+  };
+
+  // botões de vista
+  const vistas = palco.querySelector('.vistas');
+  const v = g.vistas || {};
+  vistas.innerHTML = Object.entries(v).map(([rot, q]) => `<button type="button" data-quadro="${Number(q)}" aria-pressed="${Number(q) === 0}">${esc(rot)}</button>`).join('');
+  if (!vistas.children.length) vistas.remove();
+
+  const parar = () => { if (auto) { clearInterval(auto); auto = null; } $('dica')?.classList.add('sumiu'); };
+  palco.querySelectorAll('[data-quadro]').forEach(b => b.addEventListener('click', () => { parar(); mostrar(Number(b.dataset.quadro)); }));
+
+  // arrastar com o dedo / mouse
+  let x0 = null, acumulado = 0;
+  const PASSO = 55;
+  caixa.addEventListener('pointerdown', e => { parar(); x0 = e.clientX; acumulado = 0; caixa.setPointerCapture?.(e.pointerId); });
+  caixa.addEventListener('pointermove', e => {
+    if (x0 === null) return;
+    acumulado += e.clientX - x0; x0 = e.clientX;
+    while (acumulado <= -PASSO) { mostrar(atual + 1); acumulado += PASSO; }
+    while (acumulado >= PASSO) { mostrar(atual - 1); acumulado -= PASSO; }
+  });
+  const soltar = () => { x0 = null; };
+  caixa.addEventListener('pointerup', soltar);
+  caixa.addEventListener('pointercancel', soltar);
+  // teclado
+  caixa.tabIndex = 0;
+  caixa.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { parar(); mostrar(atual + 1); }
+    if (e.key === 'ArrowLeft') { parar(); mostrar(atual - 1); }
+  });
+
+  const pronto = () => {
+    estado3D = 'ok';
+    palco.classList.add('pronto', 'modo-giro');
+    const leg = $('legenda3d');
+    leg.textContent = 'Giro com fotos reais do carro. Veja mais fotos abaixo.';
+    leg.classList.remove('oculto');
+    $('dica').classList.remove('sumiu');
+    if (!reduzMovimento) auto = setInterval(() => mostrar(atual + 1), 2200);
+  };
+  if (imgs[0].complete && imgs[0].naturalWidth) pronto();
+  else {
+    imgs[0].addEventListener('load', pronto, { once: true });
+    imgs[0].addEventListener('error', () => { caixa.remove(); estado3D = 'falhou'; $('ferramentas')?.remove(); avaliarPalco(); }, { once: true });
+  }
+  ligarTelaCheia(palco);
+}
+
+function ligarTelaCheia(palco) {
+  const btn = $('btn-tela');
+  if (!btn || btn.dataset.ligado) return;
+  btn.dataset.ligado = '1';
+  const pedir = palco.requestFullscreen || palco.webkitRequestFullscreen;
+  if (!pedir) { btn.remove(); return; }
+  btn.addEventListener('click', () => {
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else pedir.call(palco);
+  });
+}
+
+function aplicarCor(mv, m) {
+  const materiais = (mv.model && mv.model.materials) || [];
+  const nomes = materiais.map(x => x.name);
+  if (!preenchido(m.material) || !preenchido(m.corHex)) {
+    console.info('[Vende-se] Cor da lataria não configurada. Materiais do modelo:', nomes);
+    return;
+  }
+  const alvo = materiais.find(x => x.name === m.material.trim());
+  if (!alvo) {
+    console.warn(`[Vende-se] Material "${m.material}" não encontrado. Mantida a cor original. Materiais disponíveis:`, nomes);
+    return;
+  }
+  try { alvo.pbrMetallicRoughness.setBaseColorFactor(m.corHex.trim()); }
+  catch (e) { console.warn('[Vende-se] Não foi possível aplicar a cor:', e); }
+}
+
+/* ---------- galeria + ampliação ---------- */
+function montarGaleria(fotos) {
+  const gal = $('galeria');
+  if (!gal) return;
+  const pontos = () => [...$('pontos').children];
+
+  const atualizarPontos = () => {
+    const itens = [...gal.children];
+    const centro = gal.scrollLeft + gal.clientWidth / 2;
+    let melhor = 0, dist = Infinity;
+    itens.forEach((li, i) => { const d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - centro); if (d < dist) { dist = d; melhor = i; } });
+    pontos().forEach((p, i) => p.classList.toggle('ativo', i === melhor));
+  };
+  gal.addEventListener('scroll', () => requestAnimationFrame(atualizarPontos), { passive: true });
+  const passo = dir => gal.scrollBy({ left: dir * (gal.children[0]?.offsetWidth + 12 || 300), behavior: reduzMovimento ? 'auto' : 'smooth' });
+  $('gal-ant').addEventListener('click', () => passo(-1));
+  $('gal-prox').addEventListener('click', () => passo(1));
+
+  if (!fotos.length) return;
+
+  // foto que não existir é retirada sem deixar buraco
+  gal.querySelectorAll('img').forEach(img => img.addEventListener('error', () => {
+    const li = img.closest('li');
+    if (li) { const i = [...gal.children].indexOf(li); li.remove(); pontos()[i]?.remove(); }
+    if (!gal.children.length) { $('fotos')?.remove(); document.querySelector('[data-alvo="fotos"]')?.parentNode.remove(); }
+  }));
+
+  const dlg = $('zoom'), trilho = $('zoom-trilho'), cont = $('zoom-cont');
+  let total = 0;
+  const atual = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
+  const mostrarCont = () => { cont.textContent = `${atual() + 1} / ${total}`; };
+  trilho.addEventListener('scroll', () => requestAnimationFrame(mostrarCont), { passive: true });
+  const ir = i => trilho.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * trilho.clientWidth, behavior: reduzMovimento ? 'auto' : 'smooth' });
+
+  gal.addEventListener('click', e => {
+    const b = e.target.closest('button[data-foto]');
+    if (!b) return;
+    const imgs = [...gal.querySelectorAll('img')];
+    const idx = imgs.indexOf(b.querySelector('img'));
+    total = imgs.length;
+    trilho.innerHTML = imgs.map(img => `<li><img src="${img.getAttribute('src')}" alt="${esc(img.alt)}" decoding="async"></li>`).join('');
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    requestAnimationFrame(() => { trilho.scrollLeft = idx * trilho.clientWidth; mostrarCont(); });
+  });
+  const fechar = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
+  $('zoom-fechar').addEventListener('click', fechar);
+  $('zoom-ant').addEventListener('click', () => ir(atual() - 1));
+  $('zoom-prox').addEventListener('click', () => ir(atual() + 1));
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') ir(atual() - 1);
+    if (e.key === 'ArrowRight') ir(atual() + 1);
+  });
+}
+
+function montarFipe() {
+  const sec = $('fipe');
+  if (!sec) return;
+  const encher = () => sec.querySelectorAll('.enche').forEach(b => { b.style.width = b.dataset.largura + '%'; });
+  if (sec.classList.contains('visivel') || reduzMovimento) encher();
+  else sec.addEventListener('revelado', () => setTimeout(encher, 150), { once: true });
+}
+
+function montarEquipamentos(qtd) {
+  const b = $('ver-mais');
+  if (!b) return;
+  b.addEventListener('click', () => {
+    const lista = $('equip');
+    const aberto = lista.classList.toggle('recolhido') === false;
+    b.setAttribute('aria-expanded', String(aberto));
+    b.textContent = aberto ? 'Mostrar menos' : `Ver todos os ${qtd}`;
+  });
+}
+
+function montarAtalhos() {
+  const links = [...document.querySelectorAll('.atalhos a')];
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(ents => ents.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => {
+      const ativo = a.dataset.alvo === e.target.id;
+      a.classList.toggle('ativo', ativo);
+      if (ativo) {   // rola só a fileira de atalhos para o lado, nunca a página
+        const ul = a.closest('ul');
+        ul.scrollTo({ left: a.parentNode.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2, behavior: reduzMovimento ? 'auto' : 'smooth' });
+      }
+    });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const s = $(a.dataset.alvo); if (s) io.observe(s); });
+}
+
+/* ---------- botão fixo do WhatsApp ---------- */
+function montarCTA(c) {
+  const cta = $('cta');
+  const numeroWhats = preenchido(CONFIG.whatsapp) ? String(CONFIG.whatsapp).replace(/\D/g, '') : '';
+  if (!numeroWhats) { cta.classList.add('oculto'); document.body.style.setProperty('--cta-altura', '0px'); return; }
+  const msg = c
+    ? `Olá! Vi o ${nomeCarro(c)} pelo QR Code e quero agendar uma visita.`
+    : 'Olá! Vi os carros pelo QR Code e quero agendar uma visita.';
+  cta.innerHTML = `<a href="https://wa.me/${numeroWhats}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${svg('whats', 24)}<span>Agendar visita no WhatsApp</span></a>`;
+  cta.classList.remove('oculto');
+  const ajustar = () => document.body.style.setProperty('--cta-altura', cta.offsetHeight + 'px');
+  ajustar();
+  window.addEventListener('resize', ajustar);
+  requestAnimationFrame(() => setTimeout(() => cta.classList.add('mostrar'), reduzMovimento ? 0 : 400));
+}
+
+/* ---------- início ---------- */
+function completarComExemplo(alvo, ex) {
+  for (const k of Object.keys(ex)) {
+    const v = ex[k];
+    if (v && typeof v === 'object' && !Array.isArray(v)) { alvo[k] = alvo[k] && typeof alvo[k] === 'object' ? alvo[k] : {}; completarComExemplo(alvo[k], v); }
+    else if (!preenchido(alvo[k])) alvo[k] = v;
+  }
+}
+
+(function iniciar() {
+  if (CONFIG.mostrarExemplo) {
+    completarComExemplo(CONFIG, EXEMPLO.config || {});
+    for (const id of Object.keys(CARROS)) if (EXEMPLO[id]) completarComExemplo(CARROS[id], EXEMPLO[id]);
+    document.documentElement.classList.add('modo-exemplo');
+    console.warn('[Vende-se] MODO EXEMPLO LIGADO: a página mostra dados fictícios. Troque CONFIG.mostrarExemplo para false antes de publicar.');
+  }
+  const id = (new URLSearchParams(location.search).get('carro') || '').trim().toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(CARROS, id)) telaCarro(id);
+  else telaEscolha();
+})();
+</script>
+</body>
+</html>
